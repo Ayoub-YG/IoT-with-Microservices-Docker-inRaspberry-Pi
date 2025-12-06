@@ -1,0 +1,133 @@
+[
+    {
+        "id": "a18981567c330bbf",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "temp",
+        "topic": "sensor/temp",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "2a1499760f67e290",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 320,
+        "wires": [
+            [
+                "c2934a6e1eabdf01"
+            ]
+        ]
+    },
+    {
+        "id": "d0336ac9532888b9",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "c2934a6e1eabdf01",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "funct",
+        "func": "var sensor=Number (msg.payload)\nif(sensor>=25)\n{\n\n    msg.payload = {\n        val: sensor,\n        etat: \"high\"\n}\n\n\n\n}\n\nelse if(sensor<25)\n{\n\n    msg.payload = {\n        valeur: sensor,\n        etat: \"low\"\n}\n\n\n}\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 320,
+        "wires": [
+            [
+                "d0336ac9532888b9",
+                "182bf178c4d789a5"
+            ]
+        ]
+    },
+    {
+        "id": "182bf178c4d789a5",
+        "type": "influxdb out",
+        "z": "f6f2187d.f17ca8",
+        "influxdb": "4ae84d1cc416f57d",
+        "name": "",
+        "measurement": "sensor",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "organisation",
+        "bucket": "bucket",
+        "x": 680,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "2a1499760f67e290",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "4ae84d1cc416f57d",
+        "type": "influxdb",
+        "hostname": "influxdb",
+        "port": 8086,
+        "protocol": "http",
+        "database": "DBONE",
+        "name": "",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "1.x",
+        "url": "http://localhost:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    },
+    {
+        "id": "9e445825fc95f674",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-influxdb": "0.7.0"
+        }
+    }
+]

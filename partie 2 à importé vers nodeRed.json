@@ -1,0 +1,166 @@
+[
+    {
+        "id": "e8414c35c13edab5",
+        "type": "mqtt out",
+        "z": "6db0e9e1b10af7f6",
+        "name": "",
+        "topic": "home/led",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "2a1499760f67e290",
+        "x": 440,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "f1d7e1921124510c",
+        "type": "inject",
+        "z": "6db0e9e1b10af7f6",
+        "name": "On",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "home/led",
+        "payload": "on",
+        "payloadType": "str",
+        "x": 210,
+        "y": 180,
+        "wires": [
+            [
+                "e8414c35c13edab5"
+            ]
+        ]
+    },
+    {
+        "id": "d44d4078a8a7175f",
+        "type": "inject",
+        "z": "6db0e9e1b10af7f6",
+        "name": "OFF",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "home/led",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 210,
+        "y": 300,
+        "wires": [
+            [
+                "e8414c35c13edab5"
+            ]
+        ]
+    },
+    {
+        "id": "d49768e3789375e6",
+        "type": "mqtt in",
+        "z": "6db0e9e1b10af7f6",
+        "name": "",
+        "topic": "home/led",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "2a1499760f67e290",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 640,
+        "y": 240,
+        "wires": [
+            [
+                "560b47080e4a94d8"
+            ]
+        ]
+    },
+    {
+        "id": "560b47080e4a94d8",
+        "type": "debug",
+        "z": "6db0e9e1b10af7f6",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "7bb367609de95584",
+        "type": "comment",
+        "z": "6db0e9e1b10af7f6",
+        "name": "",
+        "info": "# turn on light",
+        "x": 240,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "d675733ffd7fcf79",
+        "type": "comment",
+        "z": "6db0e9e1b10af7f6",
+        "name": "",
+        "info": "# turn off light",
+        "x": 240,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "2a1499760f67e290",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    }
+]
